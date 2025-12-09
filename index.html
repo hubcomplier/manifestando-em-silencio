@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manifestando em Silêncio | Coleção Oficial</title>
+    
+    <!-- Google Fonts Premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================================================
+           SISTEMA DE DESIGN - VARIÁVEIS GLOBAIS
+        ================================================ */
+        :root {
+            /* Cores Principais */
+            --gold-primary: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #B8960C;
+            --black-deep: #0a0a0a;
+            --black-soft: #1a1a1a;
+            --black-card: #141414;
+            --white-pure: #ffffff;
+            --white-soft: #f5f5f5;
+            --violet-accent: #8B5CF6;
+            --violet-dark: #6D28D9;
+            
+            /* Tipografia */
+            --font-display: 'Cinzel', serif;
+            --font-elegant: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+            
+            /* Efeitos */
+            --shadow-gold: 0 0 30px rgba(212, 175, 55, 0.3);
+            --shadow-card: 0 25px 50px rgba(0, 0, 0, 0.5);
+            --glass-bg: rgba(20, 20, 20, 0.8);
+            --glass-border: rgba(212, 175, 55, 0.2);
+            
+            /* Transições */
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ================================================
+           RESET & BASE
+        ================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--black-deep);
+            color: var(--white-soft);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar Personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--black-deep);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-primary);
+            border-radius: 4px;
+        }
+
+        /* ================================================
+           HEADER PREMIUM
+        ================================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 50px;
+            background: linear-gradient(180deg, rgba(10,10,10,0.95) 0%, transparent 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+
+        .header.scrolled {
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 15px 50px;
+            box-shadow: 0 2px 30px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+            text-decoration: none;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 0.6rem;
+            letter-spacing: 6px;
+            color: var(--white-soft);
+            opacity: 0.7;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white-soft);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold-primary);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--gold-primary);
+            fill: none;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--gold-primary);
+            color: var(--black-deep);
+            font-size: 0.7rem;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ================================================
+           HERO SPLIT - SELEÇÃO DE GÊNERO
+        ================================================ */
+        .hero-split {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .hero-panel {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            overflow: hidden;
+            transition: flex 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hero-panel:hover {
+            flex: 1.2;
+        }
+
+        .hero-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(10,10,10,0.3) 0%,
+                rgba(10,10,10,0.7) 100%
+            );
+            z-index: 1;
+            transition: var(--transition-smooth);
+        }
+
+        .hero-panel:hover::before {
+            background: linear-gradient(
+                180deg,
+                rgba(10,10,10,0.1) 0%,
+                rgba(10,10,10,0.5) 100%
+            );
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease;
+        }
+
+        .hero-panel:hover .hero-bg {
+            transform: scale(1.05);
+        }
+
+        .panel-deusas .hero-bg {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            /* Substituir por imagem real: background-image: url('img/deusas-hero.jpg'); */
+        }
+
+        .panel-guardioes .hero-bg {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #0a0a0a 100%);
+            /* Substituir por imagem real: background-image: url('img/guardioes-hero.jpg'); */
+        }
+
+        /* Divisor Central */
+        .hero-divider {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(
+                180deg,
+                transparent 0%,
+                var(--gold-primary) 20%,
+                var(--gold-primary) 80%,
+                transparent 100%
+            );
+            z-index: 10;
+            transform: translateX(-50%);
+        }
+
+        .hero-divider::before {
+            content: '✦';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+            background: var(--black-deep);
+            padding: 15px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-primary);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .hero-label {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold-primary);
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            color: var(--white-pure);
+            margin-bottom: 20px;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-elegant);
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--white-soft);
+            opacity: 0.8;
+            margin-bottom: 40px;
+        }
+
+        .hero-btn {
+            padding: 18px 50px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: transparent;
+            border: 2px solid var(--gold-primary);
+            color: var(--gold-primary);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .hero-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold-primary);
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+            z-index: -1;
+        }
+
+        .hero-btn:hover {
+            color: var(--black-deep);
+        }
+
+        .hero-btn:hover::before {
+            transform: translateY(0);
+        }
+
+        /* ================================================
+           SEÇÃO DE CATÁLOGO
+        ================================================ */
+        .catalog-section {
+            display: none;
+            padding: 120px 50px 80px;
+            background: var(--black-deep);
+            min-height: 100vh;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .catalog-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .catalog-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .catalog-label {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold-primary);
+            margin-bottom: 15px;
+        }
+
+        .catalog-title {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--white-pure);
+            margin-bottom: 15px;
+        }
+
+        .catalog-subtitle {
+            font-family: var(--font-elegant);
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--white-soft);
+            opacity: 0.7;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold-primary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            transition: var(--transition-smooth);
+        }
+
+        .back-btn:hover {
+            gap: 15px;
+        }
+
+        .back-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+        }
+
+        /* ================================================
+           GRID DE PRODUTOS
+        ================================================ */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ================================================
+           CARD DE PRODUTO PREMIUM
+        ================================================ */
+        .product-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 1px;
+            background: linear-gradient(
+                135deg,
+                rgba(212, 175, 55, 0.3) 0%,
+                transparent 50%,
+                rgba(212, 175, 55, 0.1) 100%
+            );
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--gold-primary);
+            color: var(--black-deep);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 4px;
+            z-index: 5;
+        }
+
+        .product-image {
+            position: relative;
+            height: 380px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-placeholder {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--gold-primary);
+            opacity: 0.5;
+            text-align: center;
+        }
+
+        .product-info {
+            padding: 30px;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-primary);
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--white-pure);
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-family: var(--font-body);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gold-primary);
+            margin-bottom: 25px;
+        }
+
+        .product-price .old-price {
+            font-size: 1rem;
+            color: var(--white-soft);
+            opacity: 0.5;
+            text-decoration: line-through;
+            margin-left: 10px;
+            font-weight: 400;
+        }
+
+        /* Seletores de Opções */
+        .options-group {
+            margin-bottom: 20px;
+        }
+
+        .options-label {
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--white-soft);
+            opacity: 0.7;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Seletor de Cores */
+        .color-options {
+            display: flex;
+            gap: 12px;
+        }
+
+        .color-swatch {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition-smooth);
+            border: 2px solid transparent;
+        }
+
+        .color-swatch::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            transition: var(--transition-smooth);
+        }
+
+        .color-swatch:hover::after,
+        .color-swatch.selected::after {
+            border-color: var(--gold-primary);
+        }
+
+        .color-swatch.selected {
+            transform: scale(1.1);
+        }
+
+        .color-black { background: #1a1a1a; border-color: #333; }
+        .color-white { background: #ffffff; }
+        .color-violet { background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%); }
+
+        /* Seletor de Tamanhos */
+        .size-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .size-btn {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--white-soft);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border-radius: 8px;
+        }
+
+        .size-btn:hover {
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+        }
+
+        .size-btn.selected {
+            background: var(--gold-primary);
+            border-color: var(--gold-primary);
+            color: var(--black-deep);
+        }
+
+        .size-btn.unavailable {
+            opacity: 0.3;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        /* Detalhes do Produto */
+        .product-details {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .details-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            color: var(--white-soft);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .details-toggle svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--gold-primary);
+            transition: transform 0.3s ease;
+        }
+
+        .details-toggle.open svg {
+            transform: rotate(180deg);
+        }
+
+        .details-content {
+            display: none;
+            padding-top: 15px;
+        }
+
+        .details-content.show {
+            display: block;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .details-list {
+            list-style: none;
+        }
+
+        .details-list li {
+            font-size: 0.85rem;
+            color: var(--white-soft);
+            opacity: 0.8;
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .details-list li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--gold-primary);
+            font-size: 0.6rem;
+        }
+
+        .size-chart-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--gold-primary);
+            font-size: 0.8rem;
+            text-decoration: underline;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .size-chart-link:hover {
+            opacity: 0.7;
+        }
+
+        /* Calculadora de Frete */
+        .shipping-calc {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .shipping-calc label {
+            font-size: 0.8rem;
+            color: var(--white-soft);
+            opacity: 0.7;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .shipping-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .shipping-input {
+            flex: 1;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: var(--white-pure);
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .shipping-input:focus {
+            border-color: var(--gold-primary);
+        }
+
+        .shipping-input::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+
+        .shipping-btn {
+            padding: 12px 20px;
+            background: var(--gold-primary);
+            border: none;
+            border-radius: 8px;
+            color: var(--black-deep);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .shipping-btn:hover {
+            background: var(--gold-light);
+        }
+
+        .shipping-result {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .shipping-result.show {
+            display: block;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .shipping-result .option {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .shipping-result .option:last-child {
+            border-bottom: none;
+        }
+
+        .shipping-result .option-name {
+            color: var(--white-soft);
+        }
+
+        .shipping-result .option-price {
+            color: var(--gold-primary);
+            font-weight: 600;
+        }
+
+        .shipping-result .option-time {
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        /* Botão Comprar */
+        .add-cart-btn {
+            width: 100%;
+            padding: 18px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+            border: none;
+            border-radius: 10px;
+            color: var(--black-deep);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .add-cart-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,0.3),
+                transparent
+            );
+            transition: 0.5s;
+        }
+
+        .add-cart-btn:hover::before {
+            left: 100%;
+        }
+
+        .add-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ================================================
+           MODAL TABELA DE MEDIDAS
+        ================================================ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--black-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .modal-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--gold-primary);
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            color: var(--white-soft);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-close:hover {
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .size-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .size-table th,
+        .size-table td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .size-table th {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .size-table td {
+            color: var(--white-soft);
+            font-size: 0.9rem;
+        }
+
+        .size-table tr:hover td {
+            background: rgba(255,255,255,0.03);
+        }
+
+        .measure-tip {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 3px solid var(--violet-accent);
+            border-radius: 0 10px 10px 0;
+            font-size: 0.85rem;
+            color: var(--white-soft);
+        }
+
+        /* ================================================
+           FOOTER
+        ================================================ */
+        .footer {
+            background: var(--black-soft);
+            padding: 60px 50px 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .footer-brand .logo {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            color: var(--white-soft);
+            opacity: 0.7;
+            line-height: 1.8;
+        }
+
+        .footer-title {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--white-soft);
+            opacity: 0.7;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-primary);
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--white-soft);
+            opacity: 0.5;
+        }
+
+        /* ================================================
+           RESPONSIVIDADE
+        ================================================ */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-split {
+                flex-direction: column;
+            }
+
+            .hero-panel {
+                min-height: 50vh;
+            }
+
+            .hero-divider {
+                left: 0;
+                right: 0;
+                top: 50%;
+                bottom: auto;
+                width: 100%;
+                height: 2px;
+                background: linear-gradient(
+                    90deg,
+                    transparent 0%,
+                    var(--gold-primary) 20%,
+                    var(--gold-primary) 80%,
+                    transparent 100%
+                );
+            }
+
+            .hero-divider::before {
+                top: 50%;
+                left: 50%;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .catalog-section {
+                padding: 100px 20px 60px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .catalog-title {
+                font-size: 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header class="header" id="header">
+        <a href="#" class="logo">
+            Manifestando
+            <span>em Silêncio</span>
+        </a>
+        
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#" onclick="goHome()">Início</a></li>
+                <li><a href="#" onclick="showCatalog('female')">Deusas</a></li>
+                <li><a href="#" onclick="showCatalog('male')">Guardiões</a></li>
+                <li><a href="#">Sobre</a></li>
+            </ul>
+        </nav>
+
+        <div class="cart-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5">
+                <path d="M6 6h15l-1.5 9h-12z"/>
+                <circle cx="9" cy="20" r="1"/>
+                <circle cx="18" cy="20" r="1"/>
+                <path d="M6 6L5 3H2"/>
+            </svg>
+            <span class="cart-count">0</span>
+        </div>
+    </header>
+
+    <!-- ========== HERO SPLIT ========== -->
+    <section class="hero-split" id="hero">
+        <!-- Painel Feminino -->
+        <div class="hero-panel panel-deusas" onclick="showCatalog('female')">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <p class="hero-label">Coleção Feminina</p>
+                <h2 class="hero-title">Deusas</h2>
+                <p class="hero-subtitle">"Elegância que transcende o silêncio"</p>
+                <button class="hero-btn">Explorar Coleção</button>
+            </div>
+        </div>
+
+        <!-- Divisor -->
+        <div class="hero-divider"></div>
+
+        <!-- Painel Masculino -->
+        <div class="hero-panel panel-guardioes" onclick="showCatalog('male')">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <p class="hero-label">Coleção Masculina</p>
+                <h2 class="hero-title">Guardiões</h2>
+                <p class="hero-subtitle">"Força manifesta em presença"</p>
+                <button class="hero-btn">Explorar Coleção</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CATÁLOGO FEMININO ========== -->
+    <section class="catalog-section" id="catalog-female">
+        <a href="#" class="back-btn" onclick="goHome()">
+            <svg viewBox="0 0 24 24" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Voltar ao Início
+        </a>
+
+        <div class="catalog-header">
+            <p class="catalog-label">Coleção Exclusiva</p>
+            <h2 class="catalog-title">Deusas</h2>
+            <p class="catalog-subtitle">Peças criadas para mulheres que manifestam poder em silêncio</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- PRODUTO 1: Oficial -->
+            <div class="product-card">
+                <span class="product-badge">Mais Vendida</span>
+                <div class="product-image">
+                    <div class="product-placeholder">
+                        CAMISETA<br>OFICIAL
+                    </div>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Camiseta Oficial</p>
+                    <h3 class="product-name">Manifestando em Silêncio</h3>
+                    <p class="product-price">R$ 129,90</p>
+
+                    <div class="options-group">
+                        <span class="options-label">Cor</span>
+                        <div class="color-options">
+                            <div class="color-swatch color-black selected" data-color="Preto/Dourado" onclick="selectColor(this)"></div>
+                            <div class="color-swatch color-white" data-color="Branco/Dourado" onclick="selectColor(this)"></div>
+                            <div class="color-swatch color-violet" data-color="Violeta/Dourado" onclick="selectColor(this)"></div>
+                        </div>
+                    </div>
+
+                    <div class="options-group">
+                        <span class="options-label">Tamanho</span>
+                        <div class="size-options">
+                            <button class="size-btn" onclick="selectSize(this)">P</button>
+                            <button class="size-btn selected" onclick="selectSize(this)">M</button>
+                            <button class="size-btn" onclick="selectSize(this)">G</button>
+                            <button class="size-btn" onclick="selectSize(this)">XXL</button>
+                        </div>
+                    </div>
+
+                    <div class="product-details">
+                        <div class="details-toggle" onclick="toggleDetails(this)">
+                            <span>Detalhes do Produto</span>
+                            <svg viewBox="0 0 24 24" stroke-width="2" fill="none">
+                                <path d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </div>
+                        <div class="details-content">
+                            <ul class="details-list">
+                                <li>100% Algodão Egípcio Premium</li>
+                                <li>Estampa em Silk Metalizado Dourado</li>
+                                <li>Modelagem Baby Look Ajustada</li>
+                                <li>Gola Careca Reforçada</li>
+                                <li>Costura Dupla nas Bordas</li>
+                            </ul>
+                            <span class="size-chart-link" onclick="openSizeModal('female')">📏 Ver Tabela de Medidas</span>
+                        </div>
+                    </div>
+
+                    <div class="shipping-calc">
+                        <label>Calcular Frete</label>
+                        <div class="shipping-input-group">
+                            <input type="text" class="shipping-input" placeholder="Digite seu CEP" maxlength="9">
+                            <button class="shipping-btn" onclick="calcShipping(this)">Calcular</button>
+                        </div>
+                        <div class="shipping-result">
+                            <div class="option">
+                                <div>
+                                    <span class="option-name">SEDEX</span>
+                                    <span class="option-time"> • 2-4 dias úteis</span>
+                                </div>
+                                <span class="option-price">R$ 24,90</span>
+                            </div>
+                            <div class="option">
+                                <div>
+                                    <span class="option-name">PAC</span>
+                                    <span class="option-time"> • 5-8 dias úteis</span>
+                                </div>
+                                <span class="option-price">R$ 18,90</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="add-cart-btn" onclick="addToCart('Camiseta Oficial Deusas', 129.90)">
+                        Adicionar ao Carrinho
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUTO 2: Variação -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-placeholder">
+                        CAMISETA<br>VARIAÇÃO
+                    </div>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Camiseta Variação</p>
+                    <h3 class="product-name">Arte Minimalista</h3>
+                    <p class="product-price">R$ 119,90</p>
+
+                    <div class="options-group">
+                        <span class="options-label">Cor</span>
+                        <div class="color-options">
+                            <div class="color-swatch color-black selected" onclick="selectColor(this)"></div>
+                            <div class="color-swatch color-white" onclick="selectColor(this)"></div>
+                            <div class="color-swatch color-violet" onclick="selectColor(this)"></div>
+                        </div>
+                    </div>
+
+                    <div class="options-group">
+                        <span class="options-label">Tamanho</span>
+                        <div class="size-options">
+                            <button class="size-btn" onclick="selectSize(this)">P</button>
+                            <button class="size-btn" onclick="selectSize(this)">M</button>
+                            <button class="size-btn" onclick="selectSize(this)">G</button>
+                            <button class="size-btn" onclick="selectSize(this)">XXL</button>
+                        </div>
+                    </div>
+
+                    <div class="product-details">
+                        <div class="details-toggle" onclick="toggleDetails(this)">
+                            <span>Detalhes do Produto</span>
+                            <svg viewBox="0 0 24 24" stroke-width="2" fill="none">
+                                <path d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </div>
+                        <div class="details-content">
+                            <ul class="details-list">
+                                <li>Algodão Comfort 30.1</li>
+                                <li>Estampa Minimalista nas Costas</li>
+                                <li>Corte Reto Alongado</li>
+                                <li>Gola V Suave</li>
+                            </ul>
+                            <span class="size-chart-link" onclick="openSizeModal('female')">📏 Ver Tabela de Medidas</span>
+                        </div>
+                    </div>
+
+                    <button class="add-cart-btn" onclick="addToCart('Camiseta Variação Deusas', 119.90)">
+                        Adicionar ao Carrinho
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUTO 3: Polo -->
+            <div class="product-card">
+                <span class="product-badge">Premium</span>
+                <div class="product-image">
+                    <div class="product-placeholder">
+                        POLO<br>SIGNATURE
+                    </div>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Camisa Polo</p>
+                    <h3 class="product-name">Signature Deusa</h3>
+                    <p class="product-price">R$ 189,90 <span class="old-price">R$ 219,90</span></p>
+
+                    <div class="options-group">
+                        <span class="options-label">Cor</span>
+                        <div class="color-options">
+                            <div class="color-swatch color-black selected" onclick="selectColor(this)"></div>
+                            <div class="color-swatch color-white" onclick="selectColor(this)"></div>
+                        </div>
+                    </div>
+
+                    <div class="options-group">
+                        <span class="options-label">Tamanho</span>
+                        <div class="size-options">
+                            <button class="size-btn" onclick="selectSize(this)">P</button>
+                            <button class="size-btn" onclick="selectSize(this)">M</button>
+                            <button class="size-btn" onclick="selectSize(this)">G</button>
+                            <button class="size-btn" onclick="selectSize(this)">XXL</button>
+                        </div>
+                    </div>
+
+                    <div class="product-details">
+                        <div class="details-toggle" onclick="toggleDetails(this)">
+                            <span>Detalhes do Produto</span>
+                            <svg viewBox="0 0 24 24" stroke-width="2" fill="none">
+                                <path d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </div>
+                        <div class="details-content">
+                            <ul class="details-list">
+                                <li>Piquet Duplo Importado</li>
+                                <li>Bordado 3D Dourado no Peito</li>
+                                <li>Gola e Punhos Estruturados</li>
+                                <li>Acabamento Premium</li>
+                            </ul>
+                            <span class="size-chart-link" onclick="openSizeModal('female')">📏 Ver Tabela de Medidas</span>
+                        </div>
+                    </div>
+
+                    <button class="add-cart-btn" onclick="addToCart('Polo Signature Deusa', 189.90)">
+                        Adicionar ao Carrinho
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CATÁLOGO MASCULINO ========== -->
+    <section class="catalog-section" id="catalog-male">
+        <a href="#" class="back-btn" onclick="goHome()">
+            <svg viewBox="0 0 24 24" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Voltar ao Início
+        </a>
+
+        <div class="catalog-header">
+            <p class="catalog-label">Coleção Exclusiva</p>
+            <h2 class="catalog-title">Guardiões</h2>
+            <p class="catalog-subtitle">Peças para homens que protegem com presença silenciosa</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- PRODUTO 1: Oficial -->
+            <div class="product-card">
+                <span class="product-badge">Mais Vendida</span>
+                <div class="product-image">
+                    <div class="product-placeholder">
+                        CAMISETA<br>OFICIAL
+                    </div>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Camiseta Oficial</p>
+                    <h3 class="product-name">Manifestando em Silêncio</h3>
+                    <p class="product-price">R$ 129,90</p>
+
+                    <div class="options-group">
+                        <span class="options-label">Cor</span>
+                        <div class="color-options">
+                            <div class="color-swatch color-black selected" onclick="selectColor(this)"></div>
+                            <div class="color-swatch color-white" onclick="selectColor(this)"></div>
+                            <div class="color-swatch color-violet" onclick="selectColor(this)"></div>
+                        </div>
+                    </div>
+
+                    <div class="options-group">
+                        <span class="options-label">Tamanho</span>
+                        <div class="size-options">
+                            <button class="size-btn" onclick="selectSize(this)">P</button>
+                            <button class="size-btn" onclick="selectSize(this)">M</button>
+                            <button class="size-btn selected" onclick="selectSize(this)">G</button>
+                            <button class="size-btn" onclick="selectSize(this)">XXL</button>
+                        </div>
+                    </div>
+
+                    <div class="product-details">
+                        <div class="details-toggle" onclick="toggleDetails(this)">
+                            <span>Detalhes do Produto</span>
+                            <svg viewBox="0 0 24 24" stroke-width="2" fill="none">
+                                <path d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </div>
+                        <div class="details-content">
+                            <ul class="details-list">
+                                <li>100% Algodão Fio 30.1 Penteado</li>
+                                <li>Estampa em Silk Metalizado Dourado</li>
+                                <li>Modelagem Regular Fit</li>
+                                <li>Gola Careca Reforçada</li>
+                                <li>Costura Dupla nas Bordas</li>
+                            </ul>
+                            <span class="size-chart-link" onclick="openSizeModal('male')">📏 Ver Tabela de Medidas</span>
+                        </div>
+                    </div>
+
+                    <div class="shipping-calc">
+                        <label>Calcular Frete</label>
+                        <div class="shipping-input-group">
+                            <input type="text" class="shipping-input" placeholder="Digite seu CEP" maxlength="9">
+                            <button class="shipping-btn" onclick="calcShipping(this)">Calcular</button>
+                        </div>
+                        <div class="shipping-result">
+                            <div class="option">
+                                <div>
+                                    <span class="option-name">SEDEX</span>
+                                    <span class="option-time"> • 2-4 dias úteis</span>
+                                </div>
+                                <span class="option-price">R$ 24,90</span>
+                            </div>
+                            <div class="option">
+                                <div>
+                                    <span class="option-name">PAC</span>
+                                    <span class="option-time"> • 5-8 dias úteis</span>
+                                </div>
+                                <span class="option-price">R$ 18,90</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="add-cart-btn" onclick="addToCart('Camiseta Oficial Guardião', 129.90)">
+                        Adicionar ao Carrinho
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUTO 2: Variação -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-placeholder">
+                        CAMISETA<br>VARIAÇÃO
+                    </div>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Camiseta Variação</p>
+                    <h3 class="product-name">Estilo Urbano</h3>
+                    <p class="product-price">R$ 119,90</p>
+
+                    <div class="options-group">
+                        <span class="options-label">Cor</span>
+                        <div class="color-options">
+                            <div class="color-swatch color-black selected" onclick="selectColor(this)"></div>
+                            <div class="color-swatch color-white" onclick="selectColor(this)"></div>
+                            <div class="color-swatch color-violet" onclick="selectColor(this)"></div>
+                        </div>
+                    </div>
+
+                    <div class="options-group">
+                        <span class="options-label">Tamanho</span>
+                        <div class="size-options">
+                            <button class="size-btn" onclick="selectSize(this)">P</button>
+                            <button class="size-btn" onclick="selectSize(this)">M</button>
+                            <button class="size-btn" onclick="selectSize(this)">G</button>
+                            <button class="size-btn" onclick="selectSize(this)">XXL</button>
+                        </div>
+                    </div>
+
+                    <button class="add-cart-btn" onclick="addToCart('Camiseta Variação Guardião', 119.90)">
+                        Adicionar ao Carrinho
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUTO 3: Polo -->
+            <div class="product-card">
+                <span class="product-badge">Premium</span>
+                <div class="product-image">
+                    <div class="product-placeholder">
+                        POLO<br>EXECUTIVA
+                    </div>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Camisa Polo</p>
+                    <h3 class="product-name">Executiva Guardião</h3>
+                    <p class="product-price">R$ 199,90 <span class="old-price">R$ 249,90</span></p>
+
+                    <div class="options-group">
+                        <span class="options-label">Cor</span>
+                        <div class="color-options">
+                            <div class="color-swatch color-black selected" onclick="selectColor(this)"></div>
+                            <div class="color-swatch color-white" onclick="selectColor(this)"></div>
+                        </div>
+                    </div>
+
+                    <div class="options-group">
+                        <span class="options-label">Tamanho</span>
+                        <div class="size-options">
+                            <button class="size-btn" onclick="selectSize(this)">P</button>
+                            <button class="size-btn" onclick="selectSize(this)">M</button>
+                            <button class="size-btn" onclick="selectSize(this)">G</button>
+                            <button class="size-btn" onclick="selectSize(this)">XXL</button>
+                        </div>
+                    </div>
+
+                    <div class="product-details">
+                        <div class="details-toggle" onclick="toggleDetails(this)">
+                            <span>Detalhes do Produto</span>
+                            <svg viewBox="0 0 24 24" stroke-width="2" fill="none">
+                                <path d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </div>
+                        <div class="details-content">
+                            <ul class="details-list">
+                                <li>Piquet Duplo Importado 220g</li>
+                                <li>Bordado 3D em Linha Dourada</li>
+                                <li>Gola Estruturada com Contraste</li>
+                                <li>Fenda Lateral Discreta</li>
+                            </ul>
+                            <span class="size-chart-link" onclick="openSizeModal('male')">📏 Ver Tabela de Medidas</span>
+                        </div>
+                    </div>
+
+                    <button class="add-cart-btn" onclick="addToCart('Polo Executiva Guardião', 199.90)">
+                        Adicionar ao Carrinho
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MODAL TABELA DE MEDIDAS ========== -->
+    <div class="modal-overlay" id="sizeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Tabela de Medidas</h3>
+                <button class="modal-close" onclick="closeSizeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Tabela Feminina -->
+                <div id="size-table-female" style="display: none;">
+                    <table class="size-table">
+                        <thead>
+                            <tr>
+                                <th>Tamanho</th>
+                                <th>Largura (cm)</th>
+                                <th>Altura (cm)</th>
+                                <th>Manga (cm)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>P</td><td>44</td><td>62</td><td>18</td></tr>
+                            <tr><td>M</td><td>47</td><td>65</td><td>19</td></tr>
+                            <tr><td>G</td><td>50</td><td>68</td><td>20</td></tr>
+                            <tr><td>XXL</td><td>56</td><td>74</td><td>22</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Tabela Masculina -->
+                <div id="size-table-male" style="display: none;">
+                    <table class="size-table">
+                        <thead>
+                            <tr>
+                                <th>Tamanho</th>
+                                <th>Largura (cm)</th>
+                                <th>Altura (cm)</th>
+                                <th>Manga (cm)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>P</td><td>52</td><td>70</td><td>20</td></tr>
+                            <tr><td>M</td><td>55</td><td>72</td><td>21</td></tr>
+                            <tr><td>G</td><td>58</td><td>74</td><td>22</td></tr>
+                            <tr><td>XXL</td><td>64</td><td>80</td><td>24</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="measure-tip">
+                    <strong>💡 Dica:</strong> Meça uma peça que você já tem e compare com nossa tabela para encontrar o tamanho ideal.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    Manifestando
+                    <span>em Silêncio</span>
+                </a>
+                <p>Mais que roupas, um símbolo de quem você está se tornando.</p>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Navegação</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Início</a></li>
+                    <li><a href="#">Coleção Deusas</a></li>
+                    <li><a href="#">Coleção Guardiões</a></li>
+                    <li><a href="#">Sobre a Marca</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Suporte</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Trocas e Devoluções</a></li>
+                    <li><a href="#">Tabela de Medidas</a></li>
+                    <li><a href="#">Rastrear Pedido</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Contato</h4>
+                <ul class="footer-links">
+                    <li><a href="#">contato@manifestando.com</a></li>
+                    <li><a href="#">WhatsApp</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2025 Manifestando em Silêncio. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ====== NAVEGAÇÃO ======
+        function showCatalog(gender) {
+            // Esconde hero
+            document.getElementById('hero').style.display = 'none';
+            
+            // Esconde todos os catálogos
+            document.getElementById('catalog-female').classList.remove('active');
+            document.getElementById('catalog-male').classList.remove('active');
+            
+            // Mostra o catálogo escolhido
+            document.getElementById('catalog-' + gender).classList.add('active');
+            
+            // Scroll pro topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            event.preventDefault();
+            document.getElementById('hero').style.display = 'flex';
+            document.getElementById('catalog-female').classList.remove('active');
+            document.getElementById('catalog-male').classList.remove('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ====== HEADER SCROLL ======
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ====== SELEÇÃO DE COR ======
+        function selectColor(element) {
+            const parent = element.parentNode;
+            parent.querySelectorAll('.color-swatch').forEach(swatch => {
+                swatch.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+
+        // ====== SELEÇÃO DE TAMANHO ======
+        function selectSize(element) {
+            const parent = element.parentNode;
+            parent.querySelectorAll('.size-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+
+        // ====== TOGGLE DETALHES ======
+        function toggleDetails(element) {
+            element.classList.toggle('open');
+            const content = element.nextElementSibling;
+            content.classList.toggle('show');
+        }
+
+        // ====== CALCULAR FRETE ======
+        function calcShipping(button) {
+            const container = button.closest('.shipping-calc');
+            const input = container.querySelector('.shipping-input');
+            const result = container.querySelector('.shipping-result');
+            
+            if (input.value.length >= 8) {
+                button.textContent = '...';
+                button.disabled = true;
+                
+                setTimeout(() => {
+                    result.classList.add('show');
+                    button.textContent = 'Calcular';
+                    button.disabled = false;
+                }, 1000);
+            } else {
+                alert('Por favor, digite um CEP válido.');
+            }
+        }
+
+        // ====== MODAL TABELA DE MEDIDAS ======
+        function openSizeModal(gender) {
+            const modal = document.getElementById('sizeModal');
+            modal.classList.add('show');
+            
+            // Esconde todas as tabelas
+            document.getElementById('size-table-female').style.display = 'none';
+            document.getElementById('size-table-male').style.display = 'none';
+            
+            // Mostra a tabela correta
+            document.getElementById('size-table-' + gender).style.display = 'block';
+        }
+
+        function closeSizeModal() {
+            document.getElementById('sizeModal').classList.remove('show');
+        }
+
+        // Fecha modal clicando fora
+        document.getElementById('sizeModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSizeModal();
+            }
+        });
+
+        // ====== CARRINHO ======
+        let cartCount = 0;
+
+        function addToCart(productName, price) {
+            cartCount++;
+            document.querySelector('.cart-count').textContent = cartCount;
+            
+            // Feedback visual
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = '✓ Adicionado!';
+            btn.style.background = 'linear-gradient(135deg, #10B981 0%, #059669 100%)';
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+            }, 2000);
+            
+            console.log(`Adicionado: ${productName} - R$ ${price}`);
+        }
+    </script>
+
+</body>
+</html>
